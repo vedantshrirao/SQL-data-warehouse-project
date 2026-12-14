@@ -1,0 +1,66 @@
+import pandas as pd               # pandas is a Python library used for data manipulation and analysis.It helps us read CSV and Excel files
+import os                          #it helps Python interact with your computer's folders and files
+from sqlalchemy import create_engine      # SQLAlchemy is a Python library that helps Python communicate with databases.
+
+engine = create_engine(                     #bridge between Python and MySQL--create_engine() creat
+    #connection engine that allows Python to send data to MySQL
+    "mysql+pymysql://root:12345@localhost:3306/bronze"
+)
+
+
+
+  ------------------------------------------------------------------------------------------------------------------------------------------
+
+
+  For CRM
+
+  folder_path = r"C:\Users\user\Downloads\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_crm"
+
+for file in os.listdir(folder_path):
+
+    # Check whether the file is a CSV
+    if file.endswith(".csv"):
+
+        # Read CSV file into Pandas DataFrame
+        df = pd.read_csv(os.path.join(folder_path, file))
+
+        # Extract filename without .csv extension   so---0
+        table_name = os.path.splitext(file)[0]
+
+       # Export DataFrame into MySQL
+        df.to_sql(
+            name=table_name,
+            con=engine,
+            if_exists="replace",
+            index=False       # # The index column (0, 1, 2) is not imported.
+        )
+
+
+
+  -------------------------------------------------------------------------------------------------------------------
+  For ERP
+
+  folder_path = r"C:\Users\user\Downloads\sql-data-warehouse-project\sql-data-warehouse-project\datasets\source_erp"
+
+for file in os.listdir(folder_path):
+
+    # Check whether the file is a CSV
+    if file.endswith(".csv"):
+
+        # Read CSV file into Pandas DataFrame
+        df = pd.read_csv(os.path.join(folder_path, file))
+
+        # Extract filename without .csv extension   so---0
+        table_name = os.path.splitext(file)[0]
+
+       # Export DataFrame into MySQL
+        df.to_sql(
+            name=table_name,
+            con=engine,
+            if_exists="replace",
+            index=False       # # The index column (0, 1, 2) is not imported.
+        )
+
+        print(table_name, "Imported Successfully")
+
+        print(table_name, "Imported Successfully")
