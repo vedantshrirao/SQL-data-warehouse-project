@@ -1,0 +1,52 @@
+	SELECT * FROM bronze.crm_cust_info;
+	# crm_cst_info
+	# 1 primary key Cst_id
+
+	select cst_id,count(*) from bronze.crm_cust_info
+	group by cst_id
+	having count(*) >1 or cst_id is null;
+
+	select * from bronze.crm_cust_info
+	where cst_id='29466';
+
+	# 2 
+	select cst_key from bronze.crm_cust_info
+	where cst_key is null;
+
+	# 3 for cst_firstname and lastname
+	select cst_firstname 
+	from bronze.crm_cust_info
+	where cst_firstname != trim(cst_firstname);
+
+	select cst_lastname 
+	from bronze.crm_cust_info
+	where cst_lastname != trim(cst_lastname);
+
+	# 4 -Data normalization / data sanderization -- we check for cardinality (no of distinct value)
+
+	select distinct cst_gndr 
+	from bronze.crm_cust_info;
+
+	select distinct
+	case when upper(trim(cst_gndr))='F' then 'Female'
+		 when upper(trim(cst_gndr))='M' then 'Male'
+		  else 'n/a'
+		  end as cst_gndr 
+	from bronze.crm_cust_info;
+
+	# process for  bronze.erp_loc_a101;
+
+	select 
+	replace(cid,"-",'') as cid
+	FROM bronze.erp_loc_a101;
+
+	select distinct cntry,
+	case when upper(trim(cntry))='DE'  then "Germany"
+		 when upper(trim(cntry)) ="US"or upper(trim(cntry))="United States" or upper(trim(cntry))="USA"  then "United States"
+		 when upper(trim(cntry)) ='' or upper(trim(cntry)) is NULL then "n/a"
+		 else upper(trim(cntry))
+		 end as cntry1
+		 FROM bronze.erp_loc_a101;
+
+
+
